@@ -1,0 +1,601 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SamTech - Assistência Técnica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 glass">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                
+                <!-- Logo e Nome -->
+                <div class="logo-container flex items-center gap-3">
+                  <img src="logo.png" alt="SamTech" class="h-16 md:h-20 w-auto object-contain">
+                  <span class="text-2xl font-bold bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">Sam<span class="text-blue-500">Tech</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="hover:text-blue-500 transition">Início</a>
+                    <a href="#services" class="hover:text-blue-500 transition">Serviços</a>
+                    <a href="#how" class="hover:text-blue-500 transition">Como Funciona</a>
+                    <a href="#testimonials" class="hover:text-blue-500 transition">Avaliações</a>
+                    <a href="#contact" class="hover:text-blue-500 transition">Contato</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="menu-btn" class="md:hidden text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 w-64 h-full bg-black/95 p-8 md:hidden">
+            <button id="close-menu" class="absolute top-4 right-4 text-2xl">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="flex flex-col space-y-6 mt-16">
+                <a href="#home" class="text-xl hover:text-blue-500">Início</a>
+                <a href="#services" class="text-xl hover:text-blue-500">Serviços</a>
+                <a href="#how" class="text-xl hover:text-blue-500">Como Funciona</a>
+                <a href="#testimonials" class="text-xl hover:text-blue-500">Avaliações</a>
+                <a href="#contact" class="text-xl hover:text-blue-500">Contato</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center hero-gradient">
+        <canvas id="particles-canvas"></canvas>
+        
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="fade-in">
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-6 glitch">
+                    Seu dispositivo quebrou?
+                </h1>
+                <p class="text-2xl md:text-3xl mb-4 font-light">
+                    A gente resolve em <span class="neon-text font-bold">MINUTOS!</span>
+                </p>
+                <p class="text-lg mb-8 opacity-90">
+                    Conserto de celular e computador com garantia de 90 dias
+                </p>
+                <h2 class="text-3xl md:text-4xl font-bold mb-8 bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
+                    SamTech - Assistência Técnica Especializada
+                </h2>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+                    <a href="https://wa.me/5511945042218?text=Olá! Gostaria de agendar um reparo 🔧" 
+                       target="_blank" 
+                       class="px-8 py-4 bg-white text-black font-bold rounded-full hover:bg-blue-500 hover:text-white transition-all transform hover:scale-105 neon-border">
+                        <i class="fas fa-calendar-check mr-2"></i>Agendar Reparo ⚡
+                    </a>
+                    <a href="https://wa.me/5511945042218?text=Olá! Preciso de ajuda 💬" 
+                       target="_blank" 
+                       class="px-8 py-4 bg-transparent border-2 border-white rounded-full font-bold hover:bg-white hover:text-black transition-all transform hover:scale-105">
+                        <i class="fab fa-whatsapp mr-2"></i>WhatsApp 💬
+                    </a>
+                </div>
+
+                <div class="inline-flex items-center space-x-2 glass px-6 py-3 rounded-full">
+                    <i class="fas fa-star text-yellow-400"></i>
+                    <span>⭐ +2.000 clientes satisfeitos e a mais 4 anos no mercado</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-3xl opacity-70"></i>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gradient-to-b from-black to-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Nossos Serviços</h2>
+                <p class="text-xl opacity-70">Soluções rápidas e com garantia</p>
+            </div>
+
+            <!-- Mobile Services -->
+            <div class="mb-12 fade-in">
+                <h3 class="text-3xl font-bold mb-8 text-center">
+                    <i class="fas fa-mobile-alt text-blue-500 mr-3"></i>Celulares
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="service-card glass rounded-2xl p-6">
+                        <i class="fas fa-mobile-screen text-4xl text-blue-500 mb-4"></i>
+                        <h4 class="text-xl font-bold mb-2">Troca de Tela</h4>
+                        <p class="opacity-70 mb-4">Tela original com garantia</p>
+                        <p class="text-3xl font-bold text-blue-500">R$ 149,90</p>
+                    </div>
+
+                    <div class="service-card glass rounded-2xl p-6">
+                        <i class="fas fa-battery-full text-4xl text-green-500 mb-4"></i>
+                        <h4 class="text-xl font-bold mb-2">Troca de Bateria</h4>
+                        <p class="opacity-70 mb-4">Bateria nova de alta qualidade</p>
+                        <p class="text-3xl font-bold text-green-500">R$ 99,90</p>
+                    </div>
+
+                    <div class="service-card glass rounded-2xl p-6">
+                        <i class="fas fa-microchip text-4xl text-purple-500 mb-4"></i>
+                        <h4 class="text-xl font-bold mb-2">Reparo de Placa</h4>
+                        <p class="opacity-70 mb-4">Técnicos especializados</p>
+                        <p class="text-3xl font-bold text-purple-500">R$ 199,90</p>
+                    </div>
+
+                    <div class="service-card glass rounded-2xl p-6">
+                        <i class="fas fa-unlock text-4xl text-yellow-500 mb-4"></i>
+                        <h4 class="text-xl font-bold mb-2">Desbloqueio/IMEI</h4>
+                        <p class="opacity-70 mb-4">Desbloqueio oficial</p>
+                        <p class="text-3xl font-bold text-yellow-500">R$ 79,90</p>
+                    </div>
+
+                    <div class="service-card glass rounded-2xl p-6">
+                        <i class="fas fa-broom text-4xl text-pink-500 mb-4"></i>
+                        <h4 class="text-xl font-bold mb-2">Limpeza Interna</h4>
+                        <p class="opacity-70 mb-4">Limpeza profissional</p>
+                        <p class="text-3xl font-bold text-pink-500">R$ 49,90</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Computer Services -->
+            <div class="fade-in">
+                <h3 class="text-3xl font-bold mb-8 text-center">
+                    <i class="fas fa-laptop text-blue-500 mr-3"></i>Computadores
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="service-card glass rounded-2xl p-6">
+                        <i class="fas fa-hard-drive text-4xl text-blue-500 mb-4"></i>
+                        <h4 class="text-xl font-bold mb-2">Formatação + Antivírus</h4>
+                        <p class="opacity-70 mb-4">PC limpo e protegido</p>
+                        <p class="text-3xl font-bold text-blue-500">R$ 129,90</p>
+                    </div>
+
+                    <div class="service-card glass rounded-2xl p-6">
+                        <i class="fas fa-memory text-4xl text-indigo-500 mb-4"></i>
+                        <h4 class="text-xl font-bold mb-2">Upgrade SSD/RAM</h4>
+                        <p class="opacity-70 mb-4">Deixe seu PC mais rápido</p>
+                        <p class="text-3xl font-bold text-indigo-500">R$ 199,90</p>
+                    </div>
+
+                    <div class="service-card glass rounded-2xl p-6">
+                        <i class="fas fa-laptop-code text-4xl text-cyan-500 mb-4"></i>
+                        <h4 class="text-xl font-bold mb-2">Troca de Tela Notebook</h4>
+                        <p class="opacity-70 mb-4">Tela original</p>
+                        <p class="text-3xl font-bold text-cyan-500">R$ 299,90</p>
+                    </div>
+
+                    <div class="service-card glass rounded-2xl p-6">
+                        <i class="fas fa-database text-4xl text-orange-500 mb-4"></i>
+                        <h4 class="text-xl font-bold mb-2">Recuperação de Dados</h4>
+                        <p class="opacity-70 mb-4">Recupere seus arquivos</p>
+                        <p class="text-3xl font-bold text-orange-500">R$ 149,90</p>
+                    </div>
+
+                    <div class="service-card glass rounded-2xl p-6">
+                        <i class="fas fa-wrench text-4xl text-red-500 mb-4"></i>
+                        <h4 class="text-xl font-bold mb-2">Manutenção Preventiva</h4>
+                        <p class="opacity-70 mb-4">Evite problemas futuros</p>
+                        <p class="text-3xl font-bold text-red-500">R$ 89,90</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how" class="py-20 bg-black">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Como Funciona</h2>
+                <p class="text-xl opacity-70">Simples, rápido e sem complicação</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 fade-in">
+                <div class="text-center glass rounded-2xl p-8 hover:scale-105 transition-transform">
+                    <div class="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+                        📞
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">1. Entre em Contato</h3>
+                    <p class="opacity-70">WhatsApp, telefone ou venha até nós</p>
+                </div>
+
+                <div class="text-center glass rounded-2xl p-8 hover:scale-105 transition-transform">
+                    <div class="w-20 h-20 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+                        🔍
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">2. Diagnóstico Grátis</h3>
+                    <p class="opacity-70">Análise em apenas 10 minutos</p>
+                </div>
+
+                <div class="text-center glass rounded-2xl p-8 hover:scale-105 transition-transform">
+                    <div class="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+                        ✅
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">3. Aprovação</h3>
+                    <p class="opacity-70">Você aprova o orçamento</p>
+                </div>
+
+                <div class="text-center glass rounded-2xl p-8 hover:scale-105 transition-transform">
+                    <div class="w-20 h-20 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+                        🎉
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">4. Conserto Rápido</h3>
+                    <p class="opacity-70">Com garantia de 90 dias</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-20 bg-gradient-to-b from-black to-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Por Que Nos Escolher?</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 fade-in">
+                <div class="glass rounded-2xl p-6 flex items-start space-x-4">
+                    <i class="fas fa-clock text-3xl text-blue-500 mt-1"></i>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">Atendimento Rápido</h4>
+                        <p class="opacity-70">Em até 30 minutos</p>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6 flex items-start space-x-4">
+                    <i class="fas fa-shield-alt text-3xl text-green-500 mt-1"></i>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">Garantia de 90 Dias</h4>
+                        <p class="opacity-70">Em todos os serviços</p>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6 flex items-start space-x-4">
+                    <i class="fas fa-certificate text-3xl text-purple-500 mt-1"></i>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">Peças Originais</h4>
+                        <p class="opacity-70">Alta qualidade garantida</p>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6 flex items-start space-x-4">
+                    <i class="fas fa-hand-holding-usd text-3xl text-yellow-500 mt-1"></i>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">Orçamento Grátis</h4>
+                        <p class="opacity-70">Sem compromisso</p>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6 flex items-start space-x-4">
+                    <i class="fas fa-user-tie text-3xl text-cyan-500 mt-1"></i>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">Técnicos Certificados</h4>
+                        <p class="opacity-70">Profissionais qualificados</p>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6 flex items-start space-x-4">
+                    <i class="fas fa-credit-card text-3xl text-pink-500 mt-1"></i>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">Várias Formas de Pagamento</h4>
+                        <p class="opacity-70">Pix, cartão e dinheiro</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="py-20 bg-black">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 fade-in">
+                <div class="text-center">
+                    <div class="counter" data-target="2000">0</div>
+                    <p class="text-xl mt-2 opacity-70">Clientes Atendidos</p>
+                </div>
+                <div class="text-center">
+                    <div class="counter" data-target="98">0</div>
+                    <p class="text-xl mt-2 opacity-70">% Satisfação</p>
+                </div>
+                <div class="text-center">
+                    <div class="counter" data-target="15">0</div>
+                    <p class="text-xl mt-2 opacity-70">Min Médio Reparo</p>
+                </div>
+                <div class="text-center">
+                    <div class="counter" data-target="90">0</div>
+                    <p class="text-xl mt-2 opacity-70">Dias Garantia</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-20 bg-gradient-to-b from-black to-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">O Que Dizem Nossos Clientes</h2>
+            </div>
+
+            <div class="relative max-w-4xl mx-auto fade-in">
+                <div id="testimonial-slider" class="testimonial-slider">
+                    <div class="min-w-full glass rounded-3xl p-8 md:p-12">
+                        <div class="flex items-center mb-4">
+                            <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center text-2xl font-bold mr-4">
+                                M
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold">Maria Silva</h4>
+                                <div class="text-yellow-400">⭐⭐⭐⭐⭐</div>
+                            </div>
+                        </div>
+                        <p class="text-lg italic">"Melhor assistência da cidade! Consertaram meu iPhone em 20 minutos. Recomendo demais!"</p>
+                    </div>
+
+                    <div class="min-w-full glass rounded-3xl p-8 md:p-12">
+                        <div class="flex items-center mb-4">
+                            <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center text-2xl font-bold mr-4">
+                                J
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold">João Santos</h4>
+                                <div class="text-yellow-400">⭐⭐⭐⭐⭐</div>
+                            </div>
+                        </div>
+                        <p class="text-lg italic">"Atendimento excelente! Meu notebook estava lento, fizeram upgrade e ficou voando. Preço justo!"</p>
+                    </div>
+
+                    <div class="min-w-full glass rounded-3xl p-8 md:p-12">
+                        <div class="flex items-center mb-4">
+                            <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-2xl font-bold mr-4">
+                                A
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold">Ana Costa</h4>
+                                <div class="text-yellow-400">⭐⭐⭐⭐⭐</div>
+                            </div>
+                        </div>
+                        <p class="text-lg italic">"Recuperaram todos os meus dados do celular quebrado. Profissionais incríveis e super atenciosos!"</p>
+                    </div>
+                </div>
+
+                <button id="prev-btn" class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 glass w-12 h-12 rounded-full flex items-center justify-center hover:bg-blue-500 transition">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button id="next-btn" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 glass w-12 h-12 rounded-full flex items-center justify-center hover:bg-blue-500 transition">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="py-20 bg-black">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Nossos Trabalhos</h2>
+                <p class="text-xl opacity-70">Antes e depois dos consertos</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 fade-in">
+                <div class="glass rounded-xl overflow-hidden group cursor-pointer">
+                    <div class="h-64 bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center text-6xl">
+                        📱
+                    </div>
+                    <div class="p-4">
+                        <p class="font-bold">Troca de Tela iPhone 13</p>
+                    </div>
+                </div>
+
+                <div class="glass rounded-xl overflow-hidden group cursor-pointer">
+                    <div class="h-64 bg-gradient-to-br from-green-500 to-cyan-500 flex items-center justify-center text-6xl">
+                        💻
+                    </div>
+                    <div class="p-4">
+                        <p class="font-bold">Upgrade SSD Notebook</p>
+                    </div>
+                </div>
+
+                <div class="glass rounded-xl overflow-hidden group cursor-pointer">
+                    <div class="h-64 bg-gradient-to-br from-pink-500 to-red-500 flex items-center justify-center text-6xl">
+                        🔋
+                    </div>
+                    <div class="p-4">
+                        <p class="font-bold">Troca de Bateria Samsung</p>
+                    </div>
+                </div>
+
+                <div class="glass rounded-xl overflow-hidden group cursor-pointer">
+                    <div class="h-64 bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center text-6xl">
+                        🔧
+                    </div>
+                    <div class="p-4">
+                        <p class="font-bold">Reparo de Placa Mãe</p>
+                    </div>
+                </div>
+
+                <div class="glass rounded-xl overflow-hidden group cursor-pointer">
+                    <div class="h-64 bg-gradient-to-br from-indigo-500 to-blue-500 flex items-center justify-center text-6xl">
+                        💾
+                    </div>
+                    <div class="p-4">
+                        <p class="font-bold">Recuperação de Dados</p>
+                    </div>
+                </div>
+
+                <div class="glass rounded-xl overflow-hidden group cursor-pointer">
+                    <div class="h-64 bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-6xl">
+                        🖥️
+                    </div>
+                    <div class="p-4">
+                        <p class="font-bold">Formatação PC Gamer</p>
+                    </div>
+                </div>
+
+                <div class="glass rounded-xl overflow-hidden group cursor-pointer">
+                    <div class="h-64 bg-gradient-to-br from-teal-500 to-green-500 flex items-center justify-center text-6xl">
+                        🛡️
+                    </div>
+                    <div class="p-4">
+                        <p class="font-bold">Instalação Antivírus</p>
+                    </div>
+                </div>
+
+                <div class="glass rounded-xl overflow-hidden group cursor-pointer">
+                    <div class="h-64 bg-gradient-to-br from-red-500 to-pink-500 flex items-center justify-center text-6xl">
+                        ⚡
+                    </div>
+                    <div class="p-4">
+                        <p class="font-bold">Manutenção Preventiva</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gradient-to-b from-black to-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Entre em Contato</h2>
+                <p class="text-xl opacity-70">Estamos prontos para te ajudar!</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 fade-in">
+                <!-- Contact Info -->
+                <div>
+                    <div class="glass rounded-2xl p-8 mb-6">
+                        <h3 class="text-2xl font-bold mb-6">Informações</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <i class="fas fa-map-marker-alt text-2xl text-blue-500 mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold text-lg">Endereço</h4>
+                                    <p class="opacity-70">Rua Paulo Simões da Costa, 113<br>São Paulo - SP<br>CEP: 04929-140</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <i class="fas fa-phone text-2xl text-green-500 mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold text-lg">Telefone</h4>
+                                    <p class="opacity-70">(11) 94504-2218</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <i class="fas fa-envelope text-2xl text-purple-500 mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold text-lg">Email</h4>
+                                    <p class="opacity-70">samueljesusmura@gmail.com</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <i class="fas fa-clock text-2xl text-yellow-500 mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold text-lg">Horário</h4>
+                                    <p class="opacity-70">Seg-Sáb: 8h às 18h<br>Dom: Fechado</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- REDES SOCIAIS AQUI -->
+                        <div class="mt-8 flex space-x-4">
+                            <!-- Instagram Oficial -->
+                            <a href="https://www.instagram.com/sam_tech_oficial/" target="_blank" class="w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-pink-600 transition">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                            <!-- WhatsApp -->
+                            <a href="https://wa.me/5511945042218?text=Olá! Vim pelo site e preciso de ajuda 💬" target="_blank" class="w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-green-500 transition">
+                                <i class="fab fa-whatsapp text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map Atualizado -->
+                <div>
+                    <div class="glass rounded-2xl p-4 h-full min-h-[300px]">
+                        <iframe 
+                            src="https://maps.google.com/maps?q=Rua+Paulo+Simões+da+Costa,+113+-+São+Paulo,+SP&t=&z=17&ie=UTF8&iwloc=&output=embed" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0; border-radius: 1rem; min-height: 100%;" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <!-- LOGO DO FOOTER CORRIGIDA -->
+                    <div class="logo-container mb-4 flex items-center gap-3">
+                       <img src="logo.png" alt="SamTech" class="h-20 w-auto object-contain">
+                       <span class="text-2xl font-bold bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">Sam<span class="text-blue-500">Tech</span></span>
+                    </div>
+                    <p class="opacity-70">Sua assistência técnica de confiança. Consertamos celulares e computadores com qualidade e rapidez.</p>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Links Rápidos</h4>
+                    <ul class="space-y-2 opacity-70">
+                        <li><a href="#home" class="hover:text-blue-500 transition">Início</a></li>
+                        <li><a href="#services" class="hover:text-blue-500 transition">Serviços</a></li>
+                        <li><a href="#how" class="hover:text-blue-500 transition">Como Funciona</a></li>
+                        <li><a href="#contact" class="hover:text-blue-500 transition">Contato</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Contato</h4>
+                    <ul class="space-y-2 opacity-70">
+                        <li><i class="fas fa-phone mr-2"></i>(11) 94504-2218</li>
+                        <li><i class="fas fa-envelope mr-2"></i>samueljesusmura@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i>Rua Paulo Simões da Costa, 113<br>São Paulo - SP, CEP: 04929-140</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 text-center opacity-70 flex flex-col items-center">
+                <p>© 2025 SamTech - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/5511945042218?text=Olá! Gostaria de agendar um reparo 🔧" 
+       target="_blank" 
+       class="whatsapp-float">
+        <i class="fab fa-whatsapp text-3xl text-white"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script src="script.js" defer></script>
+</body>
+</html>
+```
